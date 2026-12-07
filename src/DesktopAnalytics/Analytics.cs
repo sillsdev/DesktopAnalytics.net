@@ -118,7 +118,7 @@ namespace DesktopAnalytics
 		{
 		}
 
-		private void UpdateServerInformationOnThisUser(bool initializing = false)
+		private void UpdateServerInformationOnThisUser(bool initializing = false, bool flushImmediately = false)
 		{
 			s_traits = new JsonObject
 			{
@@ -138,7 +138,7 @@ namespace DesktopAnalytics
 			if (!AllowTracking && !initializing)
 				return;
 
-			_client.Identify(AnalyticsSettings.Default.IdForAnalytics, s_traits, s_locationInfo);
+			_client.Identify(AnalyticsSettings.Default.IdForAnalytics, s_traits, s_locationInfo, flushImmediately);
 		}
 
 		/// <summary>
@@ -614,7 +614,7 @@ namespace DesktopAnalytics
 				return;
 
 			s_userInfo = ApplyPiiPolicy(userInfo, s_retainPii, s_userInfo);
-			s_singleton.UpdateServerInformationOnThisUser();
+			s_singleton.UpdateServerInformationOnThisUser(flushImmediately: true);
 			if (AllowTracking)
 				FlushClient();
 		}
