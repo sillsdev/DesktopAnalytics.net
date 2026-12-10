@@ -124,8 +124,11 @@ namespace DesktopAnalytics
 
 		public void Identify(string analyticsId, JsonObject traits, JsonObject options, bool flushImmediately = false)
 		{
-			if (flushImmediately)
-				traits?.Add(FlushMarkerTraitKey, true);
+			// Skip the immediate flush, rather than overwrite it, on the extraordinarily
+			// unlikely chance that traits already has a property under this exact key: losing
+			// a caller's property silently would be worse than just not flushing right away.
+			if (flushImmediately && traits != null && !traits.ContainsKey(FlushMarkerTraitKey))
+				traits[FlushMarkerTraitKey] = true;
 			_analytics.Identify(analyticsId, traits);
 		}
 

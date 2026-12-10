@@ -615,8 +615,6 @@ namespace DesktopAnalytics
 
 			s_userInfo = ApplyPiiPolicy(userInfo, s_retainPii, s_userInfo);
 			s_singleton.UpdateServerInformationOnThisUser(flushImmediately: true);
-			if (AllowTracking)
-				FlushClient();
 		}
 
 		/// <summary>

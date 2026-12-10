@@ -9,9 +9,9 @@ namespace DesktopAnalyticsTests
 {
 	/// <summary>
 	/// Covers the ordering fix for https://github.com/sillsdev/DesktopAnalytics.net/issues/48:
-	/// SegmentClient.StripFlushMarkerPlugin and FlushAfterMarkedIdentifyPlugin must flush only
-	/// after a marked identify has already passed the destination stage, and must never let the
-	/// marker trait itself survive to reach a destination.
+	/// identify traits can carry a special key that asks for an immediate flush. That key must
+	/// never be sent on to a destination, and the flush it requests must happen only after the
+	/// identify itself has already passed through the destination stage, not before.
 	/// </summary>
 	/// <remarks>
 	/// These tests drive a real Segment.Analytics.Analytics instance directly (not through
@@ -112,8 +112,8 @@ namespace DesktopAnalyticsTests
 
 			analytics.Track("SomeEvent", new JsonObject());
 
-			// The pending-flush flag must have been consumed by the identify's own After stage,
-			// so an unrelated Track() call right after it must not trigger a second flush.
+			// Neither call here reaches this configuration's flush-policy thresholds, so the
+			// only flush expected is the one the marked identify already triggered.
 			Assert.AreEqual(1, analytics.FlushCallCount);
 		}
 	}
