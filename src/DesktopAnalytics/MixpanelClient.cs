@@ -37,7 +37,7 @@ namespace DesktopAnalytics
 			}
 		}
 
-		public void Identify(string analyticsId, JsonObject traits, JsonObject options)
+		public void Identify(string analyticsId, JsonObject traits, JsonObject options, bool flushImmediately = false)
 		{
 			_tasks.Add(_client.PeopleSetAsync(analyticsId, traits));
 		}
